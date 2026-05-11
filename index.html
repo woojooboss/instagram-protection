@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>인스타그램 계정 지키는 완벽 가이드 | 우주보스</title>
+<meta name="description" content="2026년 인스타 계정 비활성화·해킹 사태 대비. 인증 셀카 등록부터 복구 매뉴얼까지 30분 완성 가이드." />
+<meta name="author" content="우주보스 / 딱쉬운마케팅" />
+
+<meta property="og:type" content="article" />
+<meta property="og:title" content="인스타그램 계정 지키는 완벽 가이드" />
+<meta property="og:description" content="한 번 잃으면 복구가 정말 어렵습니다. 오늘 30분만 투자해서 평생 안심하세요." />
+<meta property="og:locale" content="ko_KR" />
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+<style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --ink: #0f0f0f;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #8a8a8a;
+    --line: #ececec;
+    --line-strong: #d8d8d8;
+    --accent: #ff4458;
+    --accent-soft: #fff0f2;
+    --warn: #d9480f;
+    --warn-soft: #fff4e6;
+    --ok: #2b8a3e;
+    --ok-soft: #ebfbee;
+    --tip: #1864ab;
+    --tip-soft: #e7f5ff;
+    --code-bg: #f1f3f5;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --maxw: 760px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                 "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+
+  /* ===== Nav ===== */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand {
+    font-weight: 800; font-size: 15px; letter-spacing: -.01em;
+    text-decoration: none; color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .nav-spacer { flex: 1; }
+  .nav-toc-btn {
+    border: 1px solid var(--line-strong);
+    background: #fff; color: var(--ink);
+    padding: 8px 12px; border-radius: 999px;
+    font-size: 13px; cursor: pointer; font-weight: 600;
+  }
+  .nav-toc-btn:hover { border-color: var(--ink); }
+
+  /* TOC drawer */
+  .toc-drawer {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,.4);
+    display: none;
+  }
+  .toc-drawer.open { display: block; }
+  .toc-panel {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: min(360px, 86vw);
+    background: #fff;
+    padding: 24px 22px;
+    overflow-y: auto;
+    box-shadow: -10px 0 40px rgba(0,0,0,.1);
+  }
+  .toc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .toc-title { font-weight: 800; font-size: 16px; }
+  .toc-close {
+    background: none; border: none; font-size: 22px; cursor: pointer; color: var(--ink-soft); line-height: 1;
+  }
+  .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc-list li { margin: 0; }
+  .toc-list a {
+    display: block; padding: 10px 0;
+    text-decoration: none; color: var(--ink-soft);
+    border-bottom: 1px solid var(--line);
+    font-size: 14.5px; font-weight: 500;
+  }
+  .toc-list a:hover { color: var(--accent); }
+  .toc-num { display: inline-block; width: 28px; color: var(--ink-mute); font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  /* ===== Layout ===== */
+  main { max-width: var(--maxw); margin: 0 auto; padding: 32px 20px 80px; }
+
+  /* ===== Hero ===== */
+  .hero { padding: 28px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-soft); color: var(--accent);
+    font-weight: 700; font-size: 12.5px; letter-spacing: .02em;
+    padding: 6px 12px; border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(28px, 6.2vw, 40px);
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    font-weight: 800;
+    margin: 0 0 12px;
+  }
+  .hero-sub {
+    font-size: 17px; color: var(--ink-soft); margin: 0 0 22px;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    font-size: 13px; color: var(--ink-mute);
+    border-top: 1px dashed var(--line);
+    padding-top: 16px;
+  }
+  .hero-meta strong { color: var(--ink-soft); font-weight: 600; }
+
+  /* Callouts */
+  .callout {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin: 20px 0;
+    background: var(--surface);
+  }
+  .callout-tip { background: var(--tip-soft); border-color: #c5dafc; }
+  .callout-warn { background: var(--warn-soft); border-color: #ffd8a8; }
+  .callout-danger { background: var(--accent-soft); border-color: #ffc9c9; }
+  .callout-ok { background: var(--ok-soft); border-color: #b2f2bb; }
+  .callout-title { font-weight: 800; margin-bottom: 6px; font-size: 15px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout p:first-child { margin-top: 0; }
+
+  /* ===== Sections ===== */
+  section { margin-top: 56px; scroll-margin-top: 80px; }
+  .sec-tag {
+    display: inline-block;
+    font-weight: 800; font-size: 12.5px; letter-spacing: .12em;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  h2 {
+    font-size: clamp(24px, 5.2vw, 30px);
+    line-height: 1.3;
+    letter-spacing: -.02em;
+    font-weight: 800;
+    margin: 0 0 8px;
+  }
+  .sec-lead { color: var(--ink-soft); font-size: 16px; margin: 0 0 24px; }
+
+  h3 {
+    font-size: 19px; font-weight: 800; letter-spacing: -.01em;
+    margin: 32px 0 10px;
+  }
+  h4 {
+    font-size: 16px; font-weight: 700;
+    margin: 22px 0 8px;
+  }
+  p { margin: 12px 0; }
+
+  /* Step blocks */
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 22px 18px;
+    margin: 18px 0;
+    box-shadow: var(--shadow);
+  }
+  .step-head {
+    display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px;
+  }
+  .step-num {
+    flex: 0 0 auto;
+    font-weight: 900; font-size: 13px; letter-spacing: .08em;
+    background: var(--ink); color: #fff;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .step-title { font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
+  .step-stars { color: var(--accent); font-size: 13px; margin-left: 4px; }
+
+  /* Path / breadcrumb pill */
+  .path {
+    display: inline-block;
+    background: var(--code-bg);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    word-break: break-all;
+  }
+
+  /* Image steps */
+  .img-steps { display: grid; gap: 40px; margin: 18px 0 8px; }
+  .img-step {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .img-step-cap {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px;
+    background: #0f0f0f;
+    color: #fff;
+    font-weight: 700; font-size: 15px;
+  }
+  .img-step-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #fff; color: #0f0f0f;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+  }
+  .img-step img {
+    display: block; width: 100%; height: auto;
+    background: #f5f5f5;
+  }
+  .img-step .img-fallback {
+    padding: 32px 18px; text-align: center; color: var(--ink-mute);
+    font-size: 13px; background: #f8f8f8;
+  }
+
+  /* Lists */
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .check-list { list-style: none; padding-left: 0; }
+  .check-list li {
+    position: relative; padding-left: 30px;
+    margin: 8px 0;
+  }
+  .check-list li::before {
+    content: ""; position: absolute; left: 0; top: 6px;
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--line-strong); border-radius: 5px;
+    background: #fff;
+  }
+  .check-list li.done::before {
+    background: var(--ink); border-color: var(--ink);
+  }
+  .check-list li.done::after {
+    content: ""; position: absolute; left: 4px; top: 9px;
+    width: 10px; height: 5px;
+    border-left: 2px solid #fff; border-bottom: 2px solid #fff;
+    transform: rotate(-45deg);
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 18px 0; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%; min-width: 480px;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th { background: #fafafa; font-weight: 700; font-size: 13.5px; letter-spacing: .01em; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* Copy box */
+  .copy-row {
+    display: flex; align-items: stretch; gap: 0;
+    background: var(--code-bg);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin: 10px 0;
+    border: 1px solid var(--line);
+  }
+  .copy-url {
+    flex: 1;
+    padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    color: var(--ink);
+    background: transparent;
+    border: none; outline: none;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .copy-btn {
+    flex: 0 0 auto;
+    border: none; cursor: pointer;
+    background: var(--ink); color: #fff;
+    padding: 0 16px; font-weight: 700; font-size: 13px;
+    transition: background .15s;
+  }
+  .copy-btn:hover { background: #000; }
+  .copy-btn.copied { background: var(--ok); }
+
+  /* Inline kbd */
+  kbd, code {
+    background: var(--code-bg);
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  /* Divider */
+  hr.div {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 48px 0;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 80px;
+    padding: 36px 20px 60px;
+    text-align: center;
+    color: var(--ink-mute);
+    font-size: 13.5px;
+  }
+  .channels {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    margin: 14px 0 22px;
+  }
+  .channel {
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--line-strong);
+    padding: 10px 16px; border-radius: 999px;
+    color: var(--ink); font-weight: 700; font-size: 14px;
+  }
+  .channel:hover { border-color: var(--ink); color: var(--ink); }
+
+  .copyright { font-size: 12px; color: var(--ink-mute); margin-top: 8px; }
+
+  /* ===== CTA Banner ===== */
+  .cta {
+    display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin: 24px 0 8px;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,0,0,.14);
+  }
+  .cta-icon {
+    flex: 0 0 auto;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, #4285f4 0%, #34a853 50%, #fbbc04 75%, #ea4335 100%);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 22px; color: #fff;
+    font-family: "Google Sans", system-ui, sans-serif;
+    letter-spacing: -.02em;
+  }
+  .cta-body { flex: 1; min-width: 0; line-height: 1.35; }
+  .cta-title {
+    display: flex; align-items: center; gap: 6px;
+    font-weight: 800; font-size: 15.5px; letter-spacing: -.01em;
+  }
+  .cta-badge {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
+    padding: 2px 7px; border-radius: 999px;
+  }
+  .cta-desc { font-size: 13px; color: #d4d4d4; margin-top: 2px; }
+  .cta-arrow {
+    flex: 0 0 auto;
+    font-size: 20px; color: #fff; opacity: .7;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .cta:hover .cta-arrow { transform: translateX(4px); opacity: 1; }
+  @media (max-width: 380px) {
+    .cta-icon { width: 38px; height: 38px; font-size: 19px; }
+    .cta-title { font-size: 14.5px; }
+    .cta-desc { font-size: 12.5px; }
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 28px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: #fff;
+    padding: 10px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 600;
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Mobile fine-tune */
+  @media (max-width: 480px) {
+    main { padding: 24px 16px 60px; }
+    .nav-inner { padding: 10px 16px; }
+    .step { padding: 18px 16px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="brand-dot"></span>인스타 계정 지키기</a>
+    <div class="nav-spacer"></div>
+    <button class="nav-toc-btn" id="tocBtn" aria-label="목차 열기">목차</button>
+  </div>
+</header>
+
+<!-- TOC Drawer -->
+<div class="toc-drawer" id="tocDrawer" role="dialog" aria-modal="true" aria-label="목차">
+  <div class="toc-panel">
+    <div class="toc-head">
+      <div class="toc-title">📍 목차</div>
+      <button class="toc-close" id="tocClose" aria-label="목차 닫기">×</button>
+    </div>
+    <ul class="toc-list">
+      <li><a href="#why"><span class="toc-num">01</span>왜 지금 꼭 해둬야 할까?</a></li>
+      <li><a href="#part1"><span class="toc-num">02</span>PART 1. 인증 셀카 등록</a></li>
+      <li><a href="#part2"><span class="toc-num">03</span>PART 2. 계정 보안 강화 5단계</a></li>
+      <li><a href="#part3"><span class="toc-num">04</span>PART 3. 복구 매뉴얼</a></li>
+      <li><a href="#part4"><span class="toc-num">05</span>PART 4. 절대 하면 안되는 7가지</a></li>
+      <li><a href="#emergency"><span class="toc-num">06</span>긴급 상황 체크리스트</a></li>
+      <li><a href="#links"><span class="toc-num">07</span>공식 도움말 모음</a></li>
+    </ul>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="eyebrow">🛡️ 2026년 5월 업데이트</div>
+    <h1>인스타그램 계정 지키는<br/>완벽 가이드</h1>
+    <p class="hero-sub">한 번 잃으면 복구가 정말 어렵습니다.<br/>오늘 30분만 투자해서 평생 안심하세요.</p>
+    <div class="hero-meta">
+      <span><strong>배포</strong> 우주보스 · 딱쉬운마케팅</span>
+      <span><strong>최종 업데이트</strong> 2026.05.11</span>
+    </div>
+  </div>
+
+  <!-- CTA: 콘텐츠 소스팩 -->
+  <a class="cta" href="https://blog.naver.com/woojooboss/223558177937" target="_blank" rel="noopener">
+    <span class="cta-icon">G</span>
+    <span class="cta-body">
+      <span class="cta-title">우주보스의 선물 <span class="cta-badge">FREE</span></span>
+      <span class="cta-desc">10GB 분량의 무료 콘텐츠 소스팩 받기</span>
+    </span>
+    <span class="cta-arrow" aria-hidden="true">→</span>
+  </a>
+
+  <!-- How to use -->
+  <div class="callout callout-tip">
+    <div class="callout-title">💡 이 문서는 이렇게 활용하세요</div>
+    <p>처음부터 순서대로 따라 하시면 됩니다. 한 번에 다 하기 부담스러우면 <strong>PART 1만 먼저</strong> 해두셔도 90%는 안심해집니다. 나머지는 시간 될 때 천천히 진행하세요.</p>
+  </div>
+  <div class="callout callout-warn">
+    <div class="callout-title">📅 최신성 안내</div>
+    <p>인스타그램 정책 및 UI는 수시로 변경됩니다. 최신 정보는 인스타그램 공식 도움말과 함께 참고하세요.</p>
+  </div>
+
+  <!-- 01. WHY -->
+  <section id="why">
+    <div class="sec-tag">01 · WHY</div>
+    <h2>🚨 왜 지금 꼭 해둬야 할까?</h2>
+    <p><strong>2026년 5월 초, 인스타그램은 전 세계적으로 대규모 "유령 계정" 청소 작업을 진행</strong>했습니다.</p>
+    <p>스팸·봇·비활성 계정만 타겟이라고 발표했지만, 이 와중에 <strong>멀쩡한 일반 계정까지 함께 비활성화되는 피해 사례가 속출</strong>하고 있습니다.</p>
+    <p>특히 2025년부터 이어진 "무고한 계정 정지 사태"는 2026년에도 여전히 진행 중이며, 메타의 AI 필터가 과도하게 작동하면서 <strong>누구의 계정도 100% 안전하지 않은 상황</strong>입니다.</p>
+    <div class="callout callout-danger">
+      <div class="callout-title">결론은 하나입니다.</div>
+      <p style="font-size:18px;font-weight:800;margin:0;">"미리" 대비하세요.</p>
+    </div>
+  </section>
+
+  <hr class="div" />
+
+  <!-- 02. PART 1 -->
+  <section id="part1">
+    <div class="sec-tag">02 · PART 1</div>
+    <h2>🎯 인증 셀카 등록</h2>
+    <p class="sec-lead">⭐ 1분이면 끝나는 가장 중요한 단계</p>
+
+    <p>인증 셀카를 미리 등록해두면 나중에 계정이 잠겨도 <strong>본인 인증을 빠르게 통과</strong>할 수 있습니다. 일반인이 계정을 되찾을 수 있는 거의 유일한 방법입니다.</p>
+
+    <h3>✅ 등록 경로</h3>
+
+    <div class="img-steps">
+      <div class="img-step">
+        <div class="img-step-cap"><span class="img-step-num">1</span>우상단의 ≡ 메뉴 클릭</div>
+        <img src="images/01.png" alt="인스타그램 프로필 화면에서 우상단 메뉴 버튼" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>images/01.png 이미지를 추가해주세요</div>'" />
+      </div>
+      <div class="img-step">
+        <div class="img-step-cap"><span class="img-step-num">2</span>설정 및 활동 → 계정 센터 클릭</div>
+        <img src="images/02.png" alt="설정 및 활동 화면에서 계정 센터" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>images/02.png 이미지를 추가해주세요</div>'" />
+      </div>
+      <div class="img-step">
+        <div class="img-step-cap"><span class="img-step-num">3</span>비밀번호 및 보안 클릭</div>
+        <img src="images/03.png" alt="계정 센터에서 비밀번호 및 보안" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>images/03.png 이미지를 추가해주세요</div>'" />
+      </div>
+      <div class="img-step">
+        <div class="img-step-cap"><span class="img-step-num">4</span>인증 셀카 클릭</div>
+        <img src="images/04.png" alt="로그인 및 복구 화면에서 인증 셀카" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>images/04.png 이미지를 추가해주세요</div>'" />
+      </div>
+      <div class="img-step">
+        <div class="img-step-cap"><span class="img-step-num">5</span>안내에 따라 셀카 동영상 촬영 후 등록 완료</div>
+        <img src="images/05.png" alt="프로필 복구용 인증 셀카 등록 안내 화면" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>images/05.png 이미지를 추가해주세요</div>'" />
+      </div>
+    </div>
+
+    <h3>📸 촬영 시 꼭 지킬 것</h3>
+    <ul>
+      <li>☀️ <strong>밝은 곳</strong>에서 촬영 (얼굴이 선명하게 보여야 인식됨)</li>
+      <li>🚫 모자, 마스크, 선글라스 <strong>금지</strong></li>
+      <li>📱 얼굴 전체가 <strong>화면 안에</strong> 들어오도록</li>
+      <li>📶 <strong>Wi-Fi보다 LTE/5G</strong> 환경이 업로드 성공률 더 높음</li>
+      <li>🔁 한 번에 안되면 앱 재시작 후 재시도</li>
+    </ul>
+  </section>
+
+  <hr class="div" />
+
+  <!-- 03. PART 2 -->
+  <section id="part2">
+    <div class="sec-tag">03 · PART 2</div>
+    <h2>🔐 계정 보안 강화 5단계</h2>
+    <p class="sec-lead">차근차근 따라가면 30분 안에 끝납니다.</p>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">STEP 1</span>
+        <span class="step-title">2단계 인증 활성화 <span class="step-stars">⭐⭐⭐</span></span>
+      </div>
+      <p>비밀번호가 유출돼도 <strong>추가 코드 없이는 로그인 못 하게</strong> 만드는 가장 강력한 방어선입니다.</p>
+      <p><strong>경로:</strong> <span class="path">설정 → 계정 센터 → 비밀번호 및 보안 → 2단계 인증</span></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>방법</th><th>추천도</th><th>특징</th></tr></thead>
+          <tbody>
+            <tr><td>🥇 인증 앱 (Google Authenticator 등)</td><td>⭐⭐⭐</td><td>가장 안전, SMS 해킹 위험 없음</td></tr>
+            <tr><td>🥈 WhatsApp</td><td>⭐⭐</td><td>안전한 편, 앱 설치 필요</td></tr>
+            <tr><td>🥉 SMS 문자</td><td>⭐</td><td>쉽지만 유심 스왑 위험 있음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">💡 TIP</div>
+        <p>인증 앱이 가장 안전하지만, 어려우시면 일단 <strong>SMS라도 무조건</strong> 켜두세요. 안 켜둔 것보다 훨씬 낫습니다.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">STEP 2</span>
+        <span class="step-title">백업 코드 저장 (절대 빠뜨리지 말기)</span>
+      </div>
+      <p>2단계 인증을 켰다면 <strong>백업 코드도 반드시 따로 저장</strong>하세요. 폰을 잃어버리거나 초기화하면 백업 코드 없이는 본인도 로그인 못 합니다.</p>
+      <p><strong>저장 방법 (택 1 이상):</strong></p>
+      <ul class="check-list">
+        <li>종이에 적어 서랍에 보관</li>
+        <li>비밀번호 관리자 앱 (1Password, Bitwarden 등)</li>
+        <li>본인만 보는 메모 앱에 저장</li>
+        <li>신뢰하는 가족 이메일로 전송</li>
+      </ul>
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ 주의</div>
+        <p><strong>카카오톡 나에게 보내기는 추천하지 않습니다.</strong> 카톡 계정이 털리면 인스타까지 연쇄 피해.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">STEP 3</span>
+        <span class="step-title">비밀번호 강화</span>
+      </div>
+      <p>다음 조건 중 <strong>3개 이상 해당</strong>되면 지금 바로 변경하세요.</p>
+      <ul class="check-list">
+        <li>6개월 이상 안 바꿨다</li>
+        <li>다른 사이트와 같은 비밀번호를 쓴다</li>
+        <li>생년월일, 전화번호가 포함돼 있다</li>
+        <li>8자리 이하다</li>
+        <li>영문/숫자/특수문자 조합이 아니다</li>
+      </ul>
+      <p><strong>좋은 비밀번호 예시:</strong> <code>Wj!Boss2026@Insta</code> <span style="color:var(--ink-mute);font-size:13px;">(브랜드명+연도+특수문자+숫자)</span></p>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">STEP 4</span>
+        <span class="step-title">가입 이메일 보안 점검</span>
+      </div>
+      <p>인스타 해킹의 <strong>70%는 이메일 계정이 먼저 털린 다음</strong> 인스타가 뚫리는 패턴입니다.</p>
+      <p><strong>확인할 것:</strong></p>
+      <ul class="check-list">
+        <li>가입 이메일의 비밀번호도 2단계 인증 켜져 있는가?</li>
+        <li>가입 이메일에 마지막으로 로그인한 게 언제인지 기억하는가?</li>
+        <li>최근 의심스러운 로그인 알림 메일이 왔었는가?</li>
+      </ul>
+      <div class="callout callout-tip">
+        <div class="callout-title">💡 공식 보안 메일 발신 주소</div>
+        <p>인스타에서 보내는 진짜 보안 메일은 <code>security@mail.instagram.com</code>에서 옵니다.<br/>다른 주소에서 온 "보안 경고" 메일은 <strong>99% 피싱</strong>입니다.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">STEP 5</span>
+        <span class="step-title">로그인된 기기 점검</span>
+      </div>
+      <p>지금 내 계정에 어떤 기기들이 로그인돼 있는지 확인하세요. <strong>모르는 기기가 있으면 즉시 로그아웃</strong>.</p>
+      <p><strong>경로:</strong> <span class="path">설정 → 계정 센터 → 비밀번호 및 보안 → 로그인된 위치</span></p>
+      <p>모르는 위치/기기 발견 시 → <strong>모든 기기에서 로그아웃 + 비밀번호 변경</strong></p>
+    </div>
+  </section>
+
+  <hr class="div" />
+
+  <!-- 04. PART 3 -->
+  <section id="part3">
+    <div class="sec-tag">04 · PART 3</div>
+    <h2>🆘 복구 매뉴얼</h2>
+    <p class="sec-lead">만약 계정이 잠겼다면? 단계별 대처법</p>
+
+    <div class="callout callout-danger">
+      <div class="callout-title">⚠️ 가장 먼저 할 것: "신고 요청" 함부로 누르지 마세요</div>
+      <p>최근 대규모 삭제 사태에서 가장 큰 피해 패턴이 이거였습니다. <strong>신고 요청 버튼을 누르자마자 영구 비활성화된 사례가 수천 건.</strong> 누르기 전에 아래 순서대로 진행하세요.</p>
+    </div>
+
+    <h3>🎯 STEP 1. 상황 파악</h3>
+    <p>내 상황이 어떤지 먼저 확인하세요.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>상황</th><th>대처 우선순위</th></tr></thead>
+        <tbody>
+          <tr><td>🔴 비밀번호가 바뀌어서 로그인 불가</td><td>해킹 복구 루트</td></tr>
+          <tr><td>🟠 계정이 비활성화 / 정지됨</td><td>정지 복구 루트</td></tr>
+          <tr><td>🟡 셀카 인증만 요구됨</td><td>본인 인증 통과</td></tr>
+          <tr><td>🟢 일시적 로그인 오류</td><td>앱 재시작 → 24시간 대기</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>🔴 해킹 복구 루트</h3>
+
+    <h4>1️⃣ 즉시 확인할 것</h4>
+    <ul>
+      <li>가입 이메일로 <code>security@mail.instagram.com</code>에서 변경 알림 메일이 왔는지 확인</li>
+      <li>왔다면 메일 안의 <strong>"변경 취소(Revert this change)"</strong> 링크 클릭 → 자동 복구</li>
+    </ul>
+
+    <h4>2️⃣ 공식 복구 페이지 접속</h4>
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ 중요</div>
+      <p>복구 URL이 가끔 리다이렉트되거나 접속이 안 될 수 있습니다. 아래 4가지 방법 중 <strong>잘되는 것부터</strong> 시도하세요.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">방법 1</span>
+        <span class="step-title">🥇 인스타 앱에서 시작 (가장 안정적)</span>
+      </div>
+      <ul>
+        <li>인스타 앱 실행 → 로그인 화면</li>
+        <li>"로그인에 도움이 필요하신가요?" 또는 "도움 받기" 클릭</li>
+        <li>"내 계정이 해킹당했습니다" 선택</li>
+        <li>안내 단계 진행</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">방법 2</span>
+        <span class="step-title">🥈 공식 복구 URL (시크릿 모드 권장)</span>
+      </div>
+      <div class="copy-row">
+        <input class="copy-url" value="https://www.instagram.com/hacked/" readonly />
+        <button class="copy-btn" data-copy="https://www.instagram.com/hacked/">복사</button>
+      </div>
+      <ul>
+        <li>⚠️ <strong>끝의 슬래시(/)까지 정확히</strong> 입력</li>
+        <li>크롬 시크릿 모드 또는 사파리 사생활 모드로 접속</li>
+        <li>일반 모드에서 안되면 시크릿 모드로 재시도</li>
+        <li>그래도 안되면 모바일 데이터(LTE/5G)로 전환 후 재시도</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">방법 3</span>
+        <span class="step-title">🥉 Meta 통합 복구 허브</span>
+      </div>
+      <div class="copy-row">
+        <input class="copy-url" value="https://www.facebook.com/hacked" readonly />
+        <button class="copy-btn" data-copy="https://www.facebook.com/hacked">복사</button>
+      </div>
+      <ul>
+        <li>페이스북 · 인스타 · 스레드 통합 복구 페이지</li>
+        <li>인스타 페이지가 막혔을 때 우회 지원 가능</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">방법 4</span>
+        <span class="step-title">인스타 공식 도움말 직접 검색</span>
+      </div>
+      <div class="copy-row">
+        <input class="copy-url" value="https://help.instagram.com/" readonly />
+        <button class="copy-btn" data-copy="https://help.instagram.com/">복사</button>
+      </div>
+      <ul>
+        <li>검색창에 <code>해킹</code> 또는 <code>hacked</code> 입력</li>
+        <li>본인 상황에 맞는 가이드 선택 후 진행</li>
+      </ul>
+    </div>
+
+    <h4>3️⃣ 복구 진행 시 공통 절차</h4>
+    <ul>
+      <li>계정 찾기 (아이디 / 이메일 / 전화번호 입력)</li>
+      <li>"내 계정이 해킹당했습니다" 선택</li>
+      <li>안내되는 인증 단계 진행 (이메일 / 전화번호 코드)</li>
+      <li>셀카 영상 인증 요청 시 → <strong>미리 등록해둔 인증 셀카</strong> 활용</li>
+    </ul>
+  </section>
+
+  <hr class="div" />
+
+  <!-- 05. PART 4 -->
+  <section id="part4">
+    <div class="sec-tag">05 · PART 4</div>
+    <h2>❌ 절대 하면 안되는 7가지</h2>
+    <p class="sec-lead">계정 잠김 가장 큰 원인 TOP 7</p>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">01</span><span class="step-title">🚫 팔로워 늘려주는 외부 앱 연동</span></div>
+      <ul>
+        <li>"팔로워 1만 무료" 류의 앱은 <strong>100% 계정 탈취 목적</strong></li>
+        <li>한 번 연동하면 비밀번호와 토큰 모두 노출</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">02</span><span class="step-title">🚫 단기간 과도한 활동</span></div>
+      <ul>
+        <li>새 계정으로 하루 100명 이상 팔로우 → <strong>봇으로 인식</strong></li>
+        <li>같은 댓글 반복 → 스팸 처리</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">03</span><span class="step-title">🚫 저작권 침해 콘텐츠 업로드</span></div>
+      <ul>
+        <li>영화, 드라마, 음악 일부도 위험</li>
+        <li>폰트 저작권도 주의 (특히 상업 계정)</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">04</span><span class="step-title">🚫 의심스러운 DM 링크 클릭</span></div>
+      <ul>
+        <li>"당신의 계정이 저작권 침해" → <strong>99% 피싱</strong></li>
+        <li>인스타는 DM으로 경고 안 보냄. <strong>무조건 무시</strong></li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">05</span><span class="step-title">🚫 공용 PC / 무료 와이파이에서 로그인</span></div>
+      <ul>
+        <li>카페, 공항 와이파이는 패킷 가로채기 위험</li>
+        <li>어쩔 수 없다면 VPN 사용</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">06</span><span class="step-title">🚫 한 계정 여러 사람이 공유</span></div>
+      <ul>
+        <li>IP가 자주 바뀌면 봇으로 인식</li>
+        <li>팀원 계정이면 <strong>정식 비즈니스 계정으로 전환</strong></li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">07</span><span class="step-title">🚫 "복구 대행" DM·메일 신뢰</span></div>
+      <ul>
+        <li>"계정 복구해드립니다" DM은 <strong>100% 사기</strong></li>
+        <li>인스타는 절대 외부 업체에 복구 대행을 의뢰하지 않음</li>
+        <li>공식 경로(<code>help.instagram.com</code> / 인스타 앱 내부)만 이용</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="div" />
+
+  <!-- 06. EMERGENCY -->
+  <section id="emergency">
+    <div class="sec-tag">06 · EMERGENCY</div>
+    <h2>📋 긴급 상황 체크리스트</h2>
+    <p class="sec-lead">지금 당장 뭔가 이상하다 싶을 때</p>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num" style="background:#1864ab">🚨</span><span class="step-title">즉시 확인 (1분 안에)</span></div>
+      <ul class="check-list">
+        <li>가입 이메일에 인스타 알림 메일이 왔는지 확인</li>
+        <li>내가 안 한 활동(게시물 / 팔로우 / DM)이 있는지 확인</li>
+        <li>로그인된 기기 목록에 모르는 기기가 있는지 확인</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num" style="background:#d9480f">🚨</span><span class="step-title">의심되면 5분 안에 할 것</span></div>
+      <ul class="check-list">
+        <li>비밀번호 즉시 변경</li>
+        <li>2단계 인증 켜기</li>
+        <li>모든 기기에서 로그아웃</li>
+        <li>연결된 외부 앱 모두 해제</li>
+        <li>가입 이메일 비밀번호도 같이 변경</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num" style="background:var(--accent)">🚨</span><span class="step-title">이미 로그인 안 되면</span></div>
+      <ul class="check-list">
+        <li><strong>인스타 앱 → 로그인 화면 → "도움이 필요하신가요?"</strong> 부터 시도 (가장 안정적)</li>
+        <li>안되면 <code>https://www.instagram.com/hacked/</code> (시크릿 모드)</li>
+        <li>그래도 안되면 <code>https://www.facebook.com/hacked</code> (Meta 통합)</li>
+        <li><strong>신고 요청은 절대 누르지 말기</strong></li>
+        <li>공식 절차로만 진행</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="div" />
+
+  <!-- 07. LINKS -->
+  <section id="links">
+    <div class="sec-tag">07 · LINKS</div>
+    <h2>🔗 공식 도움말 모음</h2>
+    <p class="sec-lead">문제 상황별 인스타그램 공식 페이지. 즐겨찾기 해두세요.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>상황</th><th>접속 방법</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>🥇 해킹 신고 (가장 안정)</td>
+            <td>인스타 앱 → 로그인 화면 → "도움 받기" → "내 계정이 해킹당했습니다"</td>
+          </tr>
+          <tr>
+            <td>🥈 해킹 복구 URL</td>
+            <td><a href="https://www.instagram.com/hacked/" target="_blank" rel="noopener">https://www.instagram.com/hacked/</a><br/><span style="color:var(--ink-mute);font-size:13px;">시크릿 모드 권장</span></td>
+          </tr>
+          <tr>
+            <td>🥉 Meta 통합 복구 허브</td>
+            <td><a href="https://www.facebook.com/hacked" target="_blank" rel="noopener">https://www.facebook.com/hacked</a></td>
+          </tr>
+          <tr>
+            <td>📖 인스타 공식 도움말 (한국어)</td>
+            <td><a href="https://help.instagram.com/?locale=ko_KR" target="_blank" rel="noopener">help.instagram.com/?locale=ko_KR</a></td>
+          </tr>
+          <tr>
+            <td>🔐 2단계 인증 안내</td>
+            <td><a href="https://help.instagram.com/566810106808145" target="_blank" rel="noopener">help.instagram.com/566810106808145</a></td>
+          </tr>
+          <tr>
+            <td>🗑️ 비활성화 / 삭제 안내</td>
+            <td><a href="https://help.instagram.com/728869160569983" target="_blank" rel="noopener">help.instagram.com/728869160569983</a></td>
+          </tr>
+          <tr>
+            <td>📸 셀카 동영상 인증 안내</td>
+            <td><a href="https://help.instagram.com/1053588012132894" target="_blank" rel="noopener">help.instagram.com/1053588012132894</a></td>
+          </tr>
+          <tr>
+            <td>📞 일반 문제 신고</td>
+            <td>인스타 앱 → 설정 → 도움말 → 문제 신고</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="div" />
+
+  <div class="callout callout-ok">
+    <p style="margin:0;">오늘 이 가이드가 도움이 됐다면, 주변에 인스타 이용하시는 분들에게도 꼭 공유해주세요. <strong>한 사람이라도 더 미리 대비했으면</strong> 좋겠습니다.</p>
+  </div>
+
+</main>
+
+<footer>
+  <div style="font-weight:800;color:var(--ink);font-size:16px;">📱 우주보스 채널</div>
+  <div class="channels">
+    <a class="channel" href="https://instagram.com/woojooboss_" target="_blank" rel="noopener">📷 @woojooboss_</a>
+  </div>
+  <div>더 많은 AI 활용법, 마케팅 인사이트, 1인 사업가 노하우를 받아보세요.</div>
+  <div class="copyright">© 우주보스 · 딱쉬운마케팅. 이 문서의 저작권은 딱쉬운마케팅에 있으며, 무단 전재 및 재배포를 금합니다.</div>
+</footer>
+
+<div class="toast" id="toast">✓ 복사되었습니다</div>
+
+<script>
+  // TOC drawer
+  const drawer = document.getElementById('tocDrawer');
+  document.getElementById('tocBtn').addEventListener('click', () => drawer.classList.add('open'));
+  document.getElementById('tocClose').addEventListener('click', () => drawer.classList.remove('open'));
+  drawer.addEventListener('click', e => { if (e.target === drawer) drawer.classList.remove('open'); });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  // Copy buttons
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+  }
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      btn.textContent = '✓';
+      btn.classList.add('copied');
+      showToast('✓ 복사되었습니다');
+      setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1400);
+    });
+  });
+
+  // Click checklist to toggle done
+  document.querySelectorAll('.check-list li').forEach(li => {
+    li.style.cursor = 'pointer';
+    li.addEventListener('click', () => li.classList.toggle('done'));
+  });
+</script>
+
+</body>
+</html>
